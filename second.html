@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Are you Muhammad ki chezz?</title>
+  <style>
+    :root {
+      --orange: #ff6f00;
+      --orange-dark: #cc5200;
+      --white: #ffffff;
+      --cream: #fff7ec;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #fff7ec 0%, #ffd999 50%, #ffa94d 100%);
+      color: var(--orange-dark);
+      padding: 20px;
+    }
+
+    .panel {
+      width: min(92vw, 900px);
+      background: rgba(255,255,255,0.96);
+      border-radius: 28px;
+      box-shadow: 0 18px 50px rgba(204, 82, 0, 0.18);
+      padding: 2.2rem 2rem;
+      text-align: center;
+      border: 2px solid rgba(255, 111, 0, 0.2);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      margin: 0 0 1rem;
+      color: var(--orange);
+      font-weight: 800;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .link-btn {
+      background: #fff;
+      border: 2px solid var(--orange);
+      color: var(--orange-dark);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .refresh-btn {
+      background: linear-gradient(135deg, #fff2cc, #ffe0a0);
+      color: var(--orange-dark);
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 0.9rem 1.6rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    button:hover { transform: translateY(-2px); }
+
+    .yes-btn {
+      background: linear-gradient(135deg, var(--orange), #ff9f1c);
+      color: var(--white);
+    }
+
+    .no-btn {
+      background: linear-gradient(135deg, #f7f7f7, #e6e6e6);
+      color: var(--orange-dark);
+    }
+
+    .result {
+      display: none;
+      margin-top: 1.5rem;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .result.active { display: block; }
+
+    .image-box {
+      margin: 0 auto 1rem;
+      max-width: 420px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 16px 32px rgba(0,0,0,0.15);
+      border: 4px solid #fff;
+    }
+
+    .image-box img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .image-caption {
+      margin-top: 1rem;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+      color: #991f5b;
+      letter-spacing: 1px;
+    }
+
+    .heart-theme {
+      background: radial-gradient(circle at top, #ffb6c1 0%, #ffd6e0 35%, #ff5d8f 100%);
+      border-color: rgba(255, 93, 143, 0.25);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h1>Are you Muhammad ki chezz?</h1>
+    <div class="buttons">
+      <button class="yes-btn" onclick="showYesResult()">Yes</button>
+      <button class="no-btn" onclick="showNoResult()">No</button>
+      <button class="link-btn" onclick="goBack()">Back</button>
+      <button class="refresh-btn" onclick="refreshPage()">Refresh</button>
+    </div>
+
+    <div id="result" class="result">
+      <div class="image-box">
+        <img id="pickedImage" src="" alt="" />
+           <!-- Place your images in the same folder as this file and name them:
+             - Hamsi.jpg.jpeg  (shown when user clicks Yes)
+             - Jhuti.jpg.jpeg  (shown when user clicks No)
+           -->
+      </div>
+      <p class="image-caption" id="imageCaption"></p>
+    </div>
+  </div>
+
+  <script>
+    function showNoResult() {
+      const result = document.getElementById('result');
+      const image = document.getElementById('pickedImage');
+      // show local file named Jhuti.jpg.jpeg (place it in the same folder)
+      image.src = 'Jhuti.jpg.jpeg';
+      image.alt = 'jhuti';
+      document.getElementById('imageCaption').textContent = 'Jhuti';
+      result.classList.add('active');
+      document.querySelector('.panel').classList.add('heart-theme');
+    }
+
+    function refreshPage() {
+      window.location.reload();
+    }
+
+    function goBack() {
+      window.location.href = 'Index.html';
+    }
+
+    function showYesResult() {
+      const result = document.getElementById('result');
+      const image = document.getElementById('pickedImage');
+      // show local file named Hamsi.jpg.jpeg (place it in the same folder)
+      image.src = 'Hamsi.jpg.jpeg';
+      image.alt = 'hamsi';
+      document.getElementById('imageCaption').textContent = 'Hamsi';
+      result.classList.add('active');
+      document.querySelector('.panel').classList.add('heart-theme');
+    }
+  </script>
+</body>
+</html>

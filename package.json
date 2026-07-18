@@ -1,0 +1,9 @@
+{
+  "name": "gfis-webpage",
+  "version": "1.0.0",
+  "description": "Local Node.js server for the interactive webpage",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
